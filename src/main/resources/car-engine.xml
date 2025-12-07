@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="c" class="beans.Car">
+        <property name="carname" value="Audi"/>
+        <property name="engine"> <!--Instead of using ref here, you are creating on spot engine object, -->
+            <bean class="beans.Engine"> <!--you dont have to create two xml config files-->
+                <property name="modelYear" value="2016"></property> <!-- But whatever who created here you can't use it anywhere else , this the difference -->
+            </bean>
+        </property>
+    </bean>
+</beans>
